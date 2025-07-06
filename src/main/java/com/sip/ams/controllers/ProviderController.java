@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,10 +30,10 @@ public class ProviderController {
 
 	@GetMapping("/")
 	@Operation(summary = "Récupération de tous les providers")
-	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Succès de get All"),
+	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Succès de get All Providers"),
 			@ApiResponse(responseCode = "500", description = "Problème lors de la récupération") })
 	public ResponseEntity<List<Provider>> getAllProviders() {
-		return new ResponseEntity<>((List<Provider>) providerRepository.findAll(), HttpStatus.CREATED);
+		return new ResponseEntity<>((List<Provider>) providerRepository.findAll(), HttpStatus.OK);
 	}
 
 	@PostMapping("/")
@@ -55,8 +56,25 @@ public class ProviderController {
 		// Provider provider = null;
 		if (opt.isEmpty())
 			// throw new IllegalArgumentException("Argument invalide");
-			return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+			return ResponseEntity.notFound().build();
 		else
-			return new ResponseEntity<>(opt.get(), HttpStatus.OK);
+			return new ResponseEntity<>(opt.get(), HttpStatus.FOUND); // code 302
+	}
+	
+	@Operation(summary = "Suppression d'un provider par son id")
+	@ApiResponses(value = { @ApiResponse(responseCode = "204", description = "Si provider est trouvé puis supprimé"),
+			@ApiResponse(responseCode = "404", description = "Provider inexistant") })
+	@DeleteMapping("/{id}")
+	public ResponseEntity<Provider> deleteProviderById(@PathVariable int id){
+		
+		Optional<Provider> opt = this.providerRepository.findById(id);
+		
+		if (opt.isEmpty())
+			// throw new IllegalArgumentException("Argument invalide");
+			return ResponseEntity.notFound().build();  // code 404
+		else {
+			this.providerRepository.deleteById(id);
+			return ResponseEntity.noContent().build();  // code 204
+		}
 	}
 }
