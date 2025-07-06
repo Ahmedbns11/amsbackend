@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.sip.ams.entities.Provider;
 import com.sip.ams.repositories.ProviderRepository;
+import com.sip.ams.services.ProviderService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -27,14 +28,14 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 public class ProviderController {
 
 	@Autowired
-	ProviderRepository providerRepository;
+	ProviderService providerService;
 
 	@GetMapping("/")
 	@Operation(summary = "Récupération de tous les providers")
 	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Succès de get All Providers"),
 			@ApiResponse(responseCode = "500", description = "Problème lors de la récupération") })
 	public ResponseEntity<List<Provider>> getAllProviders() {
-		return new ResponseEntity<>((List<Provider>) providerRepository.findAll(), HttpStatus.OK);
+		return new ResponseEntity<>(this.providerService.getAllProviders(), HttpStatus.OK);
 	}
 
 	@PostMapping("/")
@@ -42,7 +43,7 @@ public class ProviderController {
 	@ApiResponses(value = { @ApiResponse(responseCode = "201", description = "Insertion avec succès"),
 			@ApiResponse(responseCode = "500", description = "Problème lors de l'insertion") })
 	public ResponseEntity<Provider> saveProvider(@RequestBody Provider p) {
-		return new ResponseEntity<>(providerRepository.save(p), HttpStatus.CREATED);
+		return new ResponseEntity<>(this.providerService.saveProvider(p), HttpStatus.CREATED);
 	}
 
 	
@@ -52,7 +53,7 @@ public class ProviderController {
 	@GetMapping("/{id}")
 	public ResponseEntity<Provider> getProviderById(@PathVariable int id) {
 		
-	 Optional<Provider> opt = this.providerRepository.findById(id);
+	 Optional<Provider> opt = this.providerService.getProviderById(id);
 
 		if (opt.isEmpty())
 			return ResponseEntity.notFound().build();
@@ -66,12 +67,12 @@ public class ProviderController {
 	@DeleteMapping("/{id}")
 	public ResponseEntity<Provider> deleteProviderById(@PathVariable int id){
 		
-		Optional<Provider> opt = this.providerRepository.findById(id);
+		Optional<Provider> opt = this.providerService.getProviderById(id);
 		
 		if (opt.isEmpty())
 			return ResponseEntity.notFound().build();  // code 404
 		else {
-			this.providerRepository.deleteById(id);
+			this.providerService.deleteProviderById(id);
 			return ResponseEntity.noContent().build();  // code 204
 		}
 	}
@@ -82,7 +83,8 @@ public class ProviderController {
 	
 	@PutMapping("/")
 	public ResponseEntity<Provider> updateProvider(@RequestBody Provider provider){
-		Optional<Provider> opt = this.providerRepository.findById(provider.getId());
+	
+		Optional<Provider> opt = this.providerService.getProviderById(provider.getId());
 		
 		if (opt.isEmpty())
 			return ResponseEntity.notFound().build();  // code 404
@@ -91,7 +93,7 @@ public class ProviderController {
 			savedProvider.setName(provider.getName());
 			savedProvider.setAddress(provider.getAddress());
 			savedProvider.setEmail(provider.getEmail());
-			return new ResponseEntity<>(this.providerRepository.save(savedProvider), HttpStatus.OK);
+			return new ResponseEntity<>(this.providerService.saveProvider(savedProvider), HttpStatus.OK);
 		}
 	}
 }
