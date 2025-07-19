@@ -21,7 +21,7 @@ public class ArticleServiceImpl implements ArticleService{
 	ArticleRepository articleRepository;
 	
 	@Autowired
-	ProviderService providerService;
+	ProviderRepository providerRepository;
 	
 	@Override
 	public List<Article> getAllArticles() {
@@ -52,7 +52,7 @@ public class ArticleServiceImpl implements ArticleService{
 		int idArticle = articleModel.getId();
 		Optional<Article> optArticle = this.getArticleById(idArticle);
 		
-		Optional<Provider> optProvider = this.providerService.getProviderById(articleModel.getIdProvider());
+		Optional<Provider> optProvider = this.providerRepository.findById(articleModel.getIdProvider());
 		
 		    Article article = optArticle.get();
 		    Provider provider = optProvider.get();
