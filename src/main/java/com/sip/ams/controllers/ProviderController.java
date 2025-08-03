@@ -29,7 +29,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 
 @RestController
 @RequestMapping("providers")
-@CrossOrigin("*")
+//@CrossOrigin("*")
 public class ProviderController {
 
 	@Autowired
