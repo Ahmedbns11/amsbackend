@@ -14,7 +14,16 @@ public class Provider {
 	private String name;
 	private String email;
 	private String address;
+    private String logo;
 	
+	public String getLogo() {
+		return logo;
+	}
+
+	public void setLogo(String logo) {
+		this.logo = logo;
+	}
+
 	public Provider(String name, String email, String address) {
 		super();
 		this.name = name;
@@ -48,6 +57,14 @@ public class Provider {
 	public void setEmail(String email) {
 		this.email = email;
 	}
+	public Provider(String name, String email, String address, String logo) {
+		super();
+		this.name = name;
+		this.email = email;
+		this.address = address;
+		this.logo = logo;
+	}
+
 	public String getAddress() {
 		return address;
 	}

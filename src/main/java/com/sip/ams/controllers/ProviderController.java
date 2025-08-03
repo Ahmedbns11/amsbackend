@@ -1,5 +1,6 @@
 package com.sip.ams.controllers;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 
@@ -14,7 +15,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.sip.ams.entities.Provider;
 import com.sip.ams.repositories.ProviderRepository;
@@ -44,8 +47,19 @@ public class ProviderController {
 	@Operation(summary = "Ajout d'un nouvel provider")
 	@ApiResponses(value = { @ApiResponse(responseCode = "201", description = "Insertion avec succès"),
 			@ApiResponse(responseCode = "500", description = "Problème lors de l'insertion") })
+	
+	/*
 	public ResponseEntity<Provider> saveProvider(@RequestBody Provider p) {
 		return new ResponseEntity<>(this.providerService.saveProvider(p), HttpStatus.CREATED);
+	}*/
+	public Provider create(@RequestParam(name="imageFile") MultipartFile file,
+			@RequestParam("name") String name,
+			@RequestParam("email") String email, 
+			@RequestParam("address") String address
+			//@RequestParam("imageName") String imageName
+			) throws IOException
+	{
+		return providerService.saveProvider(file,name,email,address);
 	}
 
 	
